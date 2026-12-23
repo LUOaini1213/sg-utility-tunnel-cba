@@ -115,6 +115,13 @@ scenarios:
     events_per_km_yr: 1.5
     event_social_cost: 0.08
 
+# Tunnel premium over open cut in the two real cases S3 reports, used only by cstcba/capex_checks.py.
+# They equal db_capex_ratio 0.56 and 0.67; the second lies above the swept range, which stops at 0.6.
+capex_checks:
+  source: S3
+  s3_premium_barcelona: 0.8
+  s3_premium_pamplona: 0.5
+
 monte_carlo:
   draws: 20000
   seed: 20261111

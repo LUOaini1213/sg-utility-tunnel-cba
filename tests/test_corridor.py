@@ -510,3 +510,11 @@ def test_corridor_results_match_inputs():
     for key in ("cure_only", "cure_and_add"):
         assert fresh["brownfield"][key]["cost_per_m"] == pytest.approx(old["brownfield"][key]["cost_per_m"], abs=0.01)
     assert fresh["brownfield"]["as_built"]["summary"] == old["brownfield"]["as_built"]["summary"]
+
+
+def test_more_waivers_can_be_cheaper_than_the_fewest():
+    """The README may only call the stress layout the cheapest one *with the fewest waivers*."""
+    ids = CFG["reserves"]["upgrade"]["utilities"]
+    g = committed()["examples"]["upgrade"]["as_given"]
+    sol = op.solve(CFG, "upgrade", ids, "cost", strict_chambers=False, max_waivers=g["waivers_needed"] + 1)
+    assert op.total_cost(CFG, sol["items"]) < g["cost_per_m"] - 1.0
