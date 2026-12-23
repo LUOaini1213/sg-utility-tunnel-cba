@@ -55,4 +55,6 @@ def test_readme_claims_on_capital_cost_hold_in_results():
         assert costmodel.npv(p, int(h[1:])) == pytest.approx(0.0, abs=0.01)
     assert abs(rows["trench"]["high_load"]["h50"]) < 1.0                                      # "near zero"
     assert rows["s3_pamplona"]["base"]["h50"] > 0 > rows["s3_pamplona"]["base"]["h100"]
+    # "both published premiums put direct burial above the value assumed here"
+    assert rows["as_modelled"]["db_capex"] < rows["s3_barcelona"]["db_capex"] < rows["s3_pamplona"]["db_capex"]
     assert rows["s3_pamplona"]["db_capex"] / rows["s3_pamplona"]["cst_capex"] > CFG["params"]["db_capex_ratio"]["high"]

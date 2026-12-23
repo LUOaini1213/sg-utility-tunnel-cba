@@ -22,7 +22,8 @@ what a diversion costs. See [Utility corridor](#utility-corridor-agency-clearanc
   and {{cost.json:base.h100.npv_cst|.1f}} over {{cost.json:horizons.1|int}}. At the assumed
   capital costs it pays only if road openings are frequent and disruptive.
 - **Main limit**: the sign is not robust. Openings per year, disruption cost, the tunnel's size and the cost of
-  direct burial are all assumed, and each can reverse it ([capital-cost checks](#does-the-sign-survive-other-capital-costs)).
+  direct burial are all assumed, and each can reverse it, the last only over {{cost.json:horizons.0|int}} years at the values tried
+  ([capital-cost checks](#does-the-sign-survive-other-capital-costs)).
 - **Corridor**: the assumed set of {{corridor.json:examples.primary.n_utilities|int}} utilities needs a {{corridor.json:examples.primary.min_width.reserve_width_m|.2f}} m reserve on the primary access road
   against {{corridor.json:examples.primary.reserve_width_m|.1f}} m assumed. Cutting the assumed clearance beside a water main to
   {{corridor.json:examples.primary.water_sensitivity.clearance_m|.1f}} m would save {{corridor.json:examples.primary.water_sensitivity.saving_m|.2f}} m of it.
@@ -71,8 +72,9 @@ source. The checks below replace that share, or change the CST's size while the 
   {{capex_checks.json:trench_cost_per_km|.1f}} per km of trench, against {{cost.json:base.h100.db_capex|.1f}} here. The trench figure leaves out chambers, shoring and traffic
   management and its rates are assumed too, but at that cost the base loss roughly doubles and the high-load case is
   near zero at {{cost.json:horizons.0|int}} years.
-- **It may also be dearer.** At the Pamplona ratio the {{cost.json:horizons.0|int}}-year NPV turns positive; that ratio lies above the range
-  swept below.
+- **It may also be dearer.** Both published premiums (S3) put direct burial above the value assumed here:
+  {{capex_checks.json:rows.s3_barcelona.db_capex|.1f}} and {{capex_checks.json:rows.s3_pamplona.db_capex|.1f}} against {{cost.json:base.h100.db_capex|.1f}}, so the base case leans against the tunnel on this input. At the
+  Pamplona ratio, which lies above the range swept below, the {{cost.json:horizons.0|int}}-year NPV turns positive.
 - **Tunnel size flips the decision both ways.** With the direct-buried cost held, breakeven is a size factor of
   {{capex_checks.json:size_factor_breakeven_db_held.h50|.2f}} ({{cost.json:horizons.0|int}} years) or {{capex_checks.json:size_factor_breakeven_db_held.h100|.2f}} ({{cost.json:horizons.1|int}} years), inside the swept range of
   {{capex_checks.json:size_factor_low|.1f}} to {{capex_checks.json:size_factor_high|.1f}}, and a larger tunnel loses money even at high load.

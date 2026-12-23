@@ -22,7 +22,8 @@ what a diversion costs. See [Utility corridor](#utility-corridor-agency-clearanc
   and -31.8 over 100. At the assumed
   capital costs it pays only if road openings are frequent and disruptive.
 - **Main limit**: the sign is not robust. Openings per year, disruption cost, the tunnel's size and the cost of
-  direct burial are all assumed, and each can reverse it ([capital-cost checks](#does-the-sign-survive-other-capital-costs)).
+  direct burial are all assumed, and each can reverse it, the last only over 50 years at the values tried
+  ([capital-cost checks](#does-the-sign-survive-other-capital-costs)).
 - **Corridor**: the assumed set of 7 utilities needs a 21.16 m reserve on the primary access road
   against 21.4 m assumed. Cutting the assumed clearance beside a water main to
   0.3 m would save 1.40 m of it.
@@ -79,8 +80,9 @@ source. The checks below replace that share, or change the CST's size while the 
   3.5 per km of trench, against 26.5 here. The trench figure leaves out chambers, shoring and traffic
   management and its rates are assumed too, but at that cost the base loss roughly doubles and the high-load case is
   near zero at 50 years.
-- **It may also be dearer.** At the Pamplona ratio the 50-year NPV turns positive; that ratio lies above the range
-  swept below.
+- **It may also be dearer.** Both published premiums (S3) put direct burial above the value assumed here:
+  42.0 and 50.4 against 26.5, so the base case leans against the tunnel on this input. At the
+  Pamplona ratio, which lies above the range swept below, the 50-year NPV turns positive.
 - **Tunnel size flips the decision both ways.** With the direct-buried cost held, breakeven is a size factor of
   0.53 (50 years) or 0.52 (100 years), inside the swept range of
   0.5 to 1.2, and a larger tunnel loses money even at high load.
