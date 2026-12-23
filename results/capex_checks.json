@@ -1,0 +1,116 @@
+{
+  "trench_cost_per_km": 3.4837,
+  "high_load_inputs": {
+    "events_per_km_yr": 6.0,
+    "event_social_cost": 0.5
+  },
+  "size_factor_low": 0.5,
+  "size_factor_high": 1.2,
+  "rows": {
+    "trench": {
+      "label": "Direct-buried capex = this repo's own arterial trench cost",
+      "cst_capex": 75.5768,
+      "db_capex": 3.4837,
+      "base": {
+        "h50": -54.2836,
+        "h100": -61.3469
+      },
+      "high_load": {
+        "h50": 0.5495,
+        "h100": 8.7622
+      }
+    },
+    "as_modelled": {
+      "label": "Direct-buried capex as modelled",
+      "cst_capex": 75.5768,
+      "db_capex": 26.4519,
+      "base": {
+        "h50": -26.5105,
+        "h100": -31.7624
+      },
+      "high_load": {
+        "h50": 28.3226,
+        "h100": 38.3468
+      }
+    },
+    "s3_barcelona": {
+      "label": "Direct-buried capex if the tunnel is 80% dearer (S3, Barcelona)",
+      "cst_capex": 75.5768,
+      "db_capex": 41.9871,
+      "base": {
+        "h50": -7.7253,
+        "h100": -11.752
+      },
+      "high_load": {
+        "h50": 47.1077,
+        "h100": 58.3572
+      }
+    },
+    "s3_pamplona": {
+      "label": "Direct-buried capex if the tunnel is 50% dearer (S3, Pamplona)",
+      "cst_capex": 75.5768,
+      "db_capex": 50.3845,
+      "base": {
+        "h50": 2.4288,
+        "h100": -0.9355
+      },
+      "high_load": {
+        "h50": 57.2619,
+        "h100": 69.1737
+      }
+    },
+    "size_low": {
+      "label": "CST size factor 0.5, direct-buried cost held",
+      "cst_capex": 47.2355,
+      "db_capex": 26.4519,
+      "base": {
+        "h50": 2.6931,
+        "h100": 2.2291
+      },
+      "high_load": {
+        "h50": 57.5262,
+        "h100": 72.3383
+      }
+    },
+    "size_high": {
+      "label": "CST size factor 1.2, direct-buried cost held",
+      "cst_capex": 113.3652,
+      "db_capex": 26.4519,
+      "base": {
+        "h50": -65.4487,
+        "h100": -77.0843
+      },
+      "high_load": {
+        "h50": -10.6156,
+        "h100": -6.9751
+      }
+    },
+    "like_for_like": {
+      "label": "Residual value for buried trenches too; CST rebuilt at end of life",
+      "cst_capex": 75.5768,
+      "db_capex": 26.4519,
+      "base": {
+        "h50": -29.7527,
+        "h100": -32.4308
+      },
+      "high_load": {
+        "h50": 25.0804,
+        "h100": 37.6784
+      }
+    }
+  },
+  "size_factor_breakeven_db_held": {
+    "h50": 0.5277,
+    "h100": 0.5197
+  },
+  "p_cst_pays": {
+    "h50": {
+      "db_cost_held": 0.2945,
+      "like_for_like": 0.2521
+    },
+    "h100": {
+      "db_cost_held": 0.3196,
+      "like_for_like": 0.2954
+    }
+  }
+}

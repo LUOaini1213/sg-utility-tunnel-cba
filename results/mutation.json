@@ -1,6 +1,6 @@
 {
   "n_mutants": 30,
-  "tests_collected": 97,
+  "tests_collected": 102,
   "first_run": {
     "total": 30,
     "killed": 13,

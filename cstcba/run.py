@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import corridor, corridor_run, costmodel, discount, interfaces, schedule, sensitivity
+from . import capex_checks, corridor, corridor_run, costmodel, discount, interfaces, schedule, sensitivity
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
@@ -95,6 +95,8 @@ def main() -> None:
     cres = _round(corridor_run.results(ccfg))
     (RESULTS / "corridor.json").write_text(json.dumps(cres, indent=2) + LF, encoding="utf-8", newline=LF)
     (ROOT / "docs" / "corridor_rules.md").write_text(corridor_run.rules_markdown(ccfg), encoding="utf-8", newline=LF)
+    checks = _round(capex_checks.results(costmodel.load_inputs(), cres["examples"]["arterial"]["as_given"]["cost_per_m"]))
+    (RESULTS / "capex_checks.json").write_text(json.dumps(checks, indent=2) + LF, encoding="utf-8", newline=LF)
     img = ROOT / "docs" / "img"
     img.mkdir(exist_ok=True)
     for name, text in corridor_run.drawings(ccfg, cres).items():

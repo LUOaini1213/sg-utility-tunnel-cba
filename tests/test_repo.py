@@ -7,8 +7,8 @@ import sys
 import pytest
 import yaml
 
-from cstcba import run
-from scripts import build_readme
+from cstcba import capex_checks, interfaces, run
+from scripts import build_readme, mutate
 
 ROOT = build_readme.ROOT
 NUM = re.compile(r"(?<![A-Za-z0-9_.$])-?\d+(?:\.\d+)?%?")
@@ -95,3 +95,12 @@ def test_results_match_inputs():
     assert json.loads(json.dumps(fresh)) == json.loads((ROOT / "results" / "cost.json").read_text(encoding="utf-8"))
     fresh_s = run._round(run.schedule_results(schedule.load()))
     assert json.loads(json.dumps(fresh_s)) == json.loads((ROOT / "results" / "schedule.json").read_text(encoding="utf-8"))
+    res = build_readme.load_results()
+    assert json.loads(json.dumps(interfaces.summary(interfaces.load()))) == res["interfaces.json"]
+    trench = res["corridor.json"]["examples"]["arterial"]["as_given"]["cost_per_m"]
+    assert run._round(capex_checks.results(costmodel.load_inputs(), trench)) == res["capex_checks.json"]
+
+
+@pytest.mark.golden
+def test_committed_test_count_is_current():
+    assert build_readme.load_results()["mutation.json"]["tests_collected"] == mutate.count_tests()

@@ -59,6 +59,14 @@ def table(name: str, res: dict) -> str:
         for a, b in zip(cost["breakeven_curve"]["h50"], cost["breakeven_curve"]["h100"]):
             rows.append(f"| {a['event_social_cost']:.2f} | {a['events_per_km_yr']:.1f} | {b['events_per_km_yr']:.1f} |")
         return "\n".join(rows)
+    if name == "capex_checks":
+        rows = ["| Capital-cost check | CST capex | Direct-buried capex | Base, 50 yr | Base, 100 yr | "
+                "High load, 50 yr | High load, 100 yr |", "|---|---|---|---|---|---|---|"]
+        for r in res["capex_checks.json"]["rows"].values():
+            cells = [r["cst_capex"], r["db_capex"], r["base"]["h50"], r["base"]["h100"],
+                     r["high_load"]["h50"], r["high_load"]["h100"]]
+            rows.append(f"| {r['label']} | " + " | ".join(f"{v:.1f}" for v in cells) + " |")
+        return "\n".join(rows)
     if name == "delays":
         rows = ["| Delay scenario | Float before (months) | Ph1 ready slip | Ph2 ready slip |", "|---|---|---|---|"]
         for d in sched["delays"]:
